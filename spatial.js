@@ -62,6 +62,7 @@ uniform vec4 glow;
 uniform vec3 light;      // the pointer from the middle, and how far the light reaches
 uniform vec4 near_rect;  // floating layers: left, top, right, bottom from the middle
 uniform vec4 far_rect;
+uniform vec2 near_rows;  // first and last row of the nearest layer that may be drawn
 uniform vec2 depths;
 uniform float eye;
 
@@ -99,7 +100,8 @@ vec2 corner = abs(plate) - extent + radius;
 float edge = length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - radius;
 // Layers stay clear of the surface's own outline.
 bool inside = edge < -2.0;
-vec4 color = smooth_pixel(inside && within(near_p, near_rect) ? near_p
+vec4 color = smooth_pixel(inside && within(near_p, near_rect)
+    ? vec2(near_p.x, clamp(near_p.y, near_rows.x, near_rows.y))
     : inside && within(far_p, far_rect) ? far_p : plate);
 float lit = glow.a * clamp(0.5 - edge, 0.0, 1.0) * max(0.0, 1.0 - distance(plate, light.xy) / light.z);
 color = vec4(glow.rgb * lit, lit) + color * (1.0 - lit);
@@ -262,8 +264,9 @@ export class Spatial {
         set('light', px * width / 2 * scale, py * height / 2 * scale, LIGHT_RADIUS * unit);
 
         const layers = this._layers();
+        const boxesOf = i => (layers[i]?.[0] ?? []).filter(c => c.visible).map(c => c.allocation);
         const depths = ['near_rect', 'far_rect'].map((name, i) => {
-            const boxes = (layers[i]?.[0] ?? []).filter(c => c.visible).map(c => c.allocation);
+            const boxes = boxesOf(i);
             // Nothing is within an empty rectangle.
             const rect = boxes.length ? [
                 Math.min(...boxes.map(c => c.x1)) - width / 2 - LAYER_MARGIN,
@@ -271,6 +274,19 @@ export class Spatial {
                 Math.max(...boxes.map(c => c.x2)) - width / 2 + LAYER_MARGIN,
                 Math.max(...boxes.map(c => c.y2)) - height / 2 + LAYER_MARGIN,
             ] : [0, 0, 0, 0];
+            if (i === 0) {
+                // The margin may reach into the other layer. Repeat the last row of this one there,
+                // rather than draw a strip of the other layer twice. Rows are sampled mid-pixel.
+                let [first, last] = [rect[1], rect[3]];
+                for (const other of boxes.length ? boxesOf(1) : []) {
+                    const [top, bottom] = [other.y1 - height / 2, other.y2 - height / 2];
+                    if (top >= last - LAYER_MARGIN)
+                        last = Math.min(last, top - 0.5);
+                    else if (bottom <= first + LAYER_MARGIN)
+                        first = Math.max(first, bottom + 0.5);
+                }
+                set('near_rows', first * scale, last * scale);
+            }
             set(name, ...rect.map(v => v * scale));
             return (layers[i]?.[1] ?? 0) * hover * unit;
         });

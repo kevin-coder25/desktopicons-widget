@@ -19,3 +19,7 @@ The script installs for your user only and refuses to run as root.
 - The widget does not use the network and does not run shell commands.
 - `.desktop` launchers run only after you choose "Allow Launching".
 - File operations go through GNOME Files, so they can be undone there.
+
+## Licence
+
+[MIT](LICENSE)

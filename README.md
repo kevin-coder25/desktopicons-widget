@@ -5,7 +5,7 @@ A GNOME Shell extension that shows your Desktop folder as a scrollable grid. Sup
 ## Install
 
 ```sh
-gh repo clone kevin-coder25/desktopicons-widget
+git clone https://github.com/kevin-coder25/desktopicons-widget.git
 ./desktopicons-widget/install.sh
 ```
 

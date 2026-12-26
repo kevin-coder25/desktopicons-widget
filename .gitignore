@@ -1,0 +1,15 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+.claude/settings.local.json
+
+# Local files
+*.log
+*.swp
+*~
+*.zip
+gschemas.compiled

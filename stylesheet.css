@@ -1,0 +1,112 @@
+/* Four 88px columns with 4px gaps; three 92px rows with 4px gaps. */
+/* No spacing on the card or the dialog: spatial.js adds a child there that must take no room. */
+.dw-root.dw-card { padding: 12px 12px; border-radius: 30px; spacing: 0; }
+.dw-header { padding: 0 6px 8px 10px; }
+.dw-title { font-size: 15px; font-weight: 700; }
+.dw-count { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1px solid transparent; }
+.dw-scroll { width: 364px; height: 284px; }
+.dw-rows { spacing: 4px; }
+.dw-row { spacing: 4px; }
+.dw-tile.dw-tile { width: 80px; height: 84px; padding: 3px; border-radius: 13px; border: 1px solid transparent; }
+.dw-tile-box.dw-tile-box { spacing: 4px; }
+.dw-tile-icon { icon-size: 44px; }
+.dw-tile-label { font-size: 12px; width: 80px; height: 34px; text-align: center; }
+.dw-empty { padding: 28px 8px; }
+
+/* Cosmic Aurora Glass, matching lunaria-calendar-widget@kevin.local (LUNARIA_CSS in its widget.py).
+   St allows one shadow per element, so spatial.js paints the inset sheen. Do not use a gradient
+   here for it: St then draws the drop shadow as a hard-edged rectangle. */
+.dw-dark.dw-card {
+  color: #eef3ff;
+  background-color: rgba(17, 21, 46, 0.82);
+  border: 1px solid rgba(190, 214, 255, 0.24);
+  box-shadow: 0 9px 20px 0 rgba(3, 5, 16, 0.38);
+}
+.dw-dark .dw-title { color: #f7f9ff; }
+.dw-dark .dw-empty { color: rgba(204, 220, 255, 0.84); }
+.dw-dark .dw-count { color: #f0f4ff; background-color: rgba(38, 46, 94, 0.90); border-color: rgba(205, 224, 255, 0.32); box-shadow: 0 2px 5px 0 rgba(3, 5, 16, 0.42); }
+.dw-dark .dw-tile { color: #f0f4ff; }
+.dw-dark .dw-tile:hover { background-color: rgba(178, 200, 255, 0.20); border-color: rgba(206, 224, 255, 0.22); }
+.dw-dark .dw-tile:selected { background-color: rgba(150, 180, 255, 0.26); border-color: rgba(190, 220, 255, 0.72); }
+.dw-card.dw-dark.dw-solid { background-color: #181d3c; }
+
+.dw-light.dw-card {
+  color: #18204a;
+  background-color: rgba(238, 243, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 9px 20px 0 rgba(24, 34, 80, 0.24);
+}
+.dw-light .dw-title, .dw-light .dw-tile { color: #18204a; }
+.dw-light .dw-empty { color: #46517f; }
+.dw-light .dw-count { color: #2c365f; background-color: rgba(255, 255, 255, 0.86); border-color: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 5px 0 rgba(24, 34, 80, 0.22); }
+.dw-light .dw-tile:hover { background-color: rgba(255, 255, 255, 0.80); border-color: rgba(96, 120, 190, 0.26); }
+.dw-light .dw-tile:selected { background-color: rgba(82, 110, 230, 0.16); border-color: rgba(60, 92, 214, 0.76); }
+.dw-card.dw-light.dw-solid { background-color: #eef3ff; }
+
+/* Right-click menu: the calendar's floating glass, less see-through so it reads over anything. */
+.dw-menu.dw-dark .popup-menu-content {
+  color: #f0f4ff;
+  background-color: rgba(38, 46, 94, 0.95);
+  border: 1px solid rgba(205, 224, 255, 0.32);
+  box-shadow: 0 8px 16px 0 rgba(3, 5, 16, 0.42);
+}
+.dw-menu.dw-dark .popup-menu-item { color: #f0f4ff; }
+.dw-menu.dw-dark .popup-menu-item:hover, .dw-menu.dw-dark .popup-menu-item:focus, .dw-menu.dw-dark .popup-menu-item:selected, .dw-menu.dw-dark .popup-menu-item:checked { color: #f0f4ff; background-color: rgba(178, 200, 255, 0.20); }
+.dw-menu.dw-dark .popup-menu-item:active, .dw-menu.dw-dark .popup-menu-item:active:hover, .dw-menu.dw-dark .popup-menu-item:active:focus { color: #f0f4ff; background-color: rgba(150, 180, 255, 0.32); }
+.dw-menu.dw-dark .popup-menu-item:insensitive { color: rgba(204, 220, 255, 0.50); }
+.dw-menu.dw-dark .popup-sub-menu { background-color: rgba(150, 174, 255, 0.12); }
+.dw-menu.dw-dark .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(190, 212, 255, 0.16); }
+.dw-menu.dw-dark.dw-solid .popup-menu-content { background-color: #262e5e; }
+
+.dw-menu.dw-light .popup-menu-content {
+  color: #18204a;
+  background-color: rgba(247, 250, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: 0 8px 16px 0 rgba(24, 34, 80, 0.26);
+}
+.dw-menu.dw-light .popup-menu-item { color: #18204a; }
+.dw-menu.dw-light .popup-menu-item:hover, .dw-menu.dw-light .popup-menu-item:focus, .dw-menu.dw-light .popup-menu-item:selected, .dw-menu.dw-light .popup-menu-item:checked { color: #18204a; background-color: rgba(70, 96, 190, 0.13); }
+.dw-menu.dw-light .popup-menu-item:active, .dw-menu.dw-light .popup-menu-item:active:hover, .dw-menu.dw-light .popup-menu-item:active:focus { color: #18204a; background-color: rgba(82, 110, 230, 0.24); }
+.dw-menu.dw-light .popup-menu-item:insensitive { color: rgba(48, 60, 112, 0.62); }
+.dw-menu.dw-light .popup-sub-menu { background-color: rgba(66, 86, 156, 0.10); }
+.dw-menu.dw-light .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(60, 80, 150, 0.18); }
+.dw-menu.dw-light.dw-solid .popup-menu-content { background-color: #f7faff; }
+
+/* Rename and New Folder dialogs. */
+.modal-dialog.dw-dialog { border-radius: 30px; spacing: 0; }
+.modal-dialog.dw-dialog .modal-dialog-button-box { padding-top: 24px; }
+.modal-dialog.dw-dialog StEntry { border-radius: 13px; }
+.modal-dialog.dw-dialog .modal-dialog-button-box .modal-dialog-button { border-radius: 999px; }
+.dw-dialog-problem { font-size: 13px; }
+.modal-dialog.dw-dialog.dw-dark { color: #f0f4ff; background-color: rgba(30, 36, 74, 0.96); border: 1px solid rgba(190, 214, 255, 0.24); box-shadow: 0 9px 20px 0 rgba(3, 5, 16, 0.38); }
+.modal-dialog.dw-dialog.dw-dark.dw-solid { background-color: #1e244a; }
+.modal-dialog.dw-dialog.dw-dark .message-dialog-title { color: #f0f4ff; }
+.modal-dialog.dw-dialog.dw-dark .dw-dialog-problem { color: #ffb0bb; }
+.modal-dialog.dw-dialog.dw-dark StEntry, .modal-dialog.dw-dialog.dw-dark StEntry:hover { color: #f0f4ff; background-color: rgba(6, 9, 24, 0.46); border: 1px solid rgba(190, 212, 255, 0.20); selection-background-color: rgba(116, 134, 255, 0.50); selected-color: #f0f4ff; }
+.modal-dialog.dw-dialog.dw-dark StEntry:focus { color: #f0f4ff; background-color: rgba(6, 9, 24, 0.60); border-color: #62ccff; box-shadow: inset 0 0 0 1px #62ccff !important; }
+.modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button { color: #f0f4ff; background-color: rgba(168, 190, 255, 0.14); border: 1px solid rgba(190, 212, 255, 0.20); }
+.modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:hover, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:focus, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:focus:hover { color: #f0f4ff; background-color: rgba(178, 200, 255, 0.28); }
+.modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:active, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:active:hover, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:active:focus { color: #f0f4ff; background-color: rgba(178, 200, 255, 0.38); }
+.modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:focus { box-shadow: inset 0 0 0 2px #62ccff !important; }
+.modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:default { color: #ffffff; background-color: #4a62e8; border-color: rgba(206, 230, 255, 0.55); }
+.modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:default:hover, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:default:focus, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:default:focus:hover { color: #ffffff; background-color: #3f56da; }
+.modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:default:active, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:default:active:hover, .modal-dialog.dw-dialog.dw-dark .modal-dialog-button-box .modal-dialog-button:default:active:focus { color: #ffffff; background-color: #3549c4; }
+
+.modal-dialog.dw-dialog.dw-light { color: #18204a; background-color: rgba(243, 247, 255, 0.97); border: 1px solid rgba(255, 255, 255, 0.78); box-shadow: 0 9px 20px 0 rgba(24, 34, 80, 0.24); }
+.modal-dialog.dw-dialog.dw-light.dw-solid { background-color: #f3f7ff; }
+.modal-dialog.dw-dialog.dw-light .message-dialog-title { color: #18204a; }
+.modal-dialog.dw-dialog.dw-light .dw-dialog-problem { color: #a3152f; }
+.modal-dialog.dw-dialog.dw-light StEntry, .modal-dialog.dw-dialog.dw-light StEntry:hover { color: #18204a; background-color: rgba(66, 86, 156, 0.12); border: 1px solid rgba(70, 94, 170, 0.24); selection-background-color: rgba(82, 110, 230, 0.30); selected-color: #18204a; }
+.modal-dialog.dw-dialog.dw-light StEntry:focus { color: #18204a; background-color: rgba(255, 255, 255, 0.80); border-color: #2a6fd6; box-shadow: inset 0 0 0 1px #2a6fd6 !important; }
+.modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button { color: #18204a; background-color: rgba(255, 255, 255, 0.66); border: 1px solid rgba(70, 94, 170, 0.24); }
+.modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:hover, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:focus, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:focus:hover { color: #18204a; background-color: #ffffff; }
+.modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:active, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:active:hover, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:active:focus { color: #18204a; background-color: rgba(82, 110, 230, 0.20); }
+.modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:focus { box-shadow: inset 0 0 0 2px #2a6fd6 !important; }
+.modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:default { color: #ffffff; background-color: #4a62e8; border-color: rgba(206, 230, 255, 0.55); }
+.modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:default:hover, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:default:focus, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:default:focus:hover { color: #ffffff; background-color: #3f56da; }
+.modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:default:active, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:default:active:hover, .modal-dialog.dw-dialog.dw-light .modal-dialog-button-box .modal-dialog-button:default:active:focus { color: #ffffff; background-color: #3549c4; }
+
+/* Dragging and selecting. */
+.dw-dark .dw-tile:drop, .dw-light .dw-tile:drop { background-color: rgba(53, 169, 242, 0.35); border-color: #35a9f2; }
+.dw-band { background-color: rgba(116, 134, 255, 0.22); border: 1px solid rgba(116, 150, 255, 0.85); border-radius: 6px; }
+.dw-drag-count { background-color: #5266ee; color: #ffffff; font-size: 12px; font-weight: 700; border-radius: 10px; padding: 1px 7px; }

@@ -1,0 +1,7 @@
+{
+  "uuid": "desktopicons-widget@kevin.local",
+  "name": "Desktop Items Widget",
+  "description": "Scrollable 4x3 grid of the Desktop folder, placed under the ColorProject time card.",
+  "shell-version": ["50", "51"],
+  "version-name": "1.0"
+}
